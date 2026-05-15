@@ -10,10 +10,12 @@ import {
     TravelPlanSchema,
 } from './schemas/travel-plan.schema';
 import { CountriesModule } from '../countries/countries.module';
+import { UsersModule } from '../users/users.module';
 
 @Module({
     imports: [
         CountriesModule,
+        UsersModule,
         MongooseModule.forFeature([
             {
                 name: TravelPlan.name,

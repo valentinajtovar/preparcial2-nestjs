@@ -13,6 +13,7 @@ const travel_plans_controller_1 = require("./travel-plans.controller");
 const travel_plans_service_1 = require("./travel-plans.service");
 const travel_plan_schema_1 = require("./schemas/travel-plan.schema");
 const countries_module_1 = require("../countries/countries.module");
+const users_module_1 = require("../users/users.module");
 let TravelPlansModule = class TravelPlansModule {
 };
 exports.TravelPlansModule = TravelPlansModule;
@@ -20,6 +21,7 @@ exports.TravelPlansModule = TravelPlansModule = __decorate([
     (0, common_1.Module)({
         imports: [
             countries_module_1.CountriesModule,
+            users_module_1.UsersModule,
             mongoose_1.MongooseModule.forFeature([
                 {
                     name: travel_plan_schema_1.TravelPlan.name,

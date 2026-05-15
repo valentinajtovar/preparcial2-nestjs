@@ -3,4 +3,5 @@ export declare class CreateTravelPlanDto {
     startDate: string;
     endDate: string;
     destinationCountryCode: string;
+    userId: string;
 }

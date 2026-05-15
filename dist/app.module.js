@@ -11,7 +11,24 @@ const common_1 = require("@nestjs/common");
 const mongoose_1 = require("@nestjs/mongoose");
 const countries_module_1 = require("./countries/countries.module");
 const travel_plans_module_1 = require("./travel-plans/travel-plans.module");
+const users_module_1 = require("./users/users.module");
+const audit_middleware_1 = require("./common/middleware/audit.middleware");
 let AppModule = class AppModule {
+    configure(consumer) {
+        consumer.apply(audit_middleware_1.AuditMiddleware).forRoutes({
+            path: 'travel-plans',
+            method: common_1.RequestMethod.ALL,
+        }, {
+            path: 'travel-plans/(.*)',
+            method: common_1.RequestMethod.ALL,
+        }, {
+            path: 'users',
+            method: common_1.RequestMethod.ALL,
+        }, {
+            path: 'users/(.*)',
+            method: common_1.RequestMethod.ALL,
+        });
+    }
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
@@ -20,6 +37,7 @@ exports.AppModule = AppModule = __decorate([
             mongoose_1.MongooseModule.forRoot('mongodb://root:secret@localhost:27017/travel-plans-db?authSource=admin'),
             countries_module_1.CountriesModule,
             travel_plans_module_1.TravelPlansModule,
+            users_module_1.UsersModule,
         ],
     })
 ], AppModule);

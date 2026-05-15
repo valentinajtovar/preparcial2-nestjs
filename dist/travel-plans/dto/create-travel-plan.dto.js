@@ -17,12 +17,13 @@ class CreateTravelPlanDto {
     startDate;
     endDate;
     destinationCountryCode;
+    userId;
 }
 exports.CreateTravelPlanDto = CreateTravelPlanDto;
 __decorate([
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsNotEmpty)(),
-    (0, class_transformer_1.Transform)(({ value }) => value.trim()),
+    (0, class_transformer_1.Transform)(({ value }) => typeof value === 'string' ? value.trim() : value),
     __metadata("design:type", String)
 ], CreateTravelPlanDto.prototype, "title", void 0);
 __decorate([
@@ -37,7 +38,13 @@ __decorate([
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.Length)(3, 3),
-    (0, class_transformer_1.Transform)(({ value }) => value.trim().toUpperCase()),
+    (0, class_transformer_1.Transform)(({ value }) => typeof value === 'string' ? value.trim().toUpperCase() : value),
     __metadata("design:type", String)
 ], CreateTravelPlanDto.prototype, "destinationCountryCode", void 0);
+__decorate([
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_transformer_1.Transform)(({ value }) => typeof value === 'string' ? value.trim() : value),
+    __metadata("design:type", String)
+], CreateTravelPlanDto.prototype, "userId", void 0);
 //# sourceMappingURL=create-travel-plan.dto.js.map

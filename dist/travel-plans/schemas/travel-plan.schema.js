@@ -9,13 +9,37 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.TravelPlanSchema = exports.TravelPlan = void 0;
+exports.TravelPlanSchema = exports.TravelPlan = exports.ExpenseSchema = exports.Expense = void 0;
 const mongoose_1 = require("@nestjs/mongoose");
+let Expense = class Expense {
+    description;
+    amount;
+    category;
+};
+exports.Expense = Expense;
+__decorate([
+    (0, mongoose_1.Prop)({ required: true }),
+    __metadata("design:type", String)
+], Expense.prototype, "description", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ required: true }),
+    __metadata("design:type", Number)
+], Expense.prototype, "amount", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ required: true }),
+    __metadata("design:type", String)
+], Expense.prototype, "category", void 0);
+exports.Expense = Expense = __decorate([
+    (0, mongoose_1.Schema)({ _id: true })
+], Expense);
+exports.ExpenseSchema = mongoose_1.SchemaFactory.createForClass(Expense);
 let TravelPlan = class TravelPlan {
     title;
     startDate;
     endDate;
     destinationCountryCode;
+    expenses;
+    userId;
 };
 exports.TravelPlan = TravelPlan;
 __decorate([
@@ -34,6 +58,17 @@ __decorate([
     (0, mongoose_1.Prop)({ required: true }),
     __metadata("design:type", String)
 ], TravelPlan.prototype, "destinationCountryCode", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: [exports.ExpenseSchema],
+        default: [],
+    }),
+    __metadata("design:type", Array)
+], TravelPlan.prototype, "expenses", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ required: true }),
+    __metadata("design:type", String)
+], TravelPlan.prototype, "userId", void 0);
 exports.TravelPlan = TravelPlan = __decorate([
     (0, mongoose_1.Schema)({ timestamps: true })
 ], TravelPlan);
